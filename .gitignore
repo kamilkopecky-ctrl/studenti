@@ -1,0 +1,9 @@
+# Přístupy k databázi a tajné klíče – nikdy do repozitáře
+studenti/app/config.php
+# Nahrané soubory, zálohy a data studentů (jen na serveru)
+studenti/storage/*
+!studenti/storage/README.txt
+!studenti/storage/.htaccess
+# Systémové soubory
+.DS_Store
+Thumbs.db

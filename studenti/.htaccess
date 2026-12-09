@@ -1,0 +1,26 @@
+# Pro studenty – Kamil Kopecký
+# Bezpečná verze pro sdílený webhosting (bez php_value a Options, které hostingy často zakazují).
+# Limity PHP (velikost nahrávaných souborů) jsou v souboru .user.ini.
+
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Pokud by odkazy uvnitř webu nefungovaly (chyba 404), odkomentujte další řádek
+  # (na subdoméně „/“, v podsložce např. „/studenti/“):
+  # RewriteBase /
+  RewriteRule ^(app|storage|cron)(/|$) - [F,L]
+  RewriteRule ^install/(seed/|schema\.sql) - [F,L]
+  RewriteRule ^install/?$ install/index.php [L]
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+  RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  # Zobrazení v Microsoft Teams (záložka „Web“): zákaz rámečků z nadřazeného webu tu neplatí –
+  # kdo smí web vložit, určuje aplikace hlavičkou Content-Security-Policy (frame-ancestors).
+  Header always unset X-Frame-Options
+  Header unset X-Frame-Options
+</IfModule>
