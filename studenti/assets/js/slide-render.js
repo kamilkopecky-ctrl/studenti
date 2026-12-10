@@ -6,7 +6,7 @@
   var WEIGHTS = { thin: 100, hairline: 100, extralight: 200, ultralight: 200, light: 300, regular: 400, normal: 400, book: 400, medium: 500, semibold: 600, demibold: 600, bold: 700, extrabold: 800, ultrabold: 800, black: 900, heavy: 900 };
   var STRETCH = { ultracondensed: '62.5%', extracondensed: '75%', condensed: '75%', semicondensed: '87.5%', semiexpanded: '112.5%', expanded: '125%', extraexpanded: '150%' };
   var ALIAS = { 'calibri': 'Carlito', 'calibri light': 'Carlito', 'cambria': 'Caladea', 'arial': 'Arimo', 'helvetica': 'Arimo', 'times new roman': 'Tinos', 'courier new': 'Cousine', 'segoe ui': 'Open Sans', 'aptos': 'Open Sans', 'aptos display': 'Open Sans', 'century gothic': 'Questrial', 'verdana': 'DejaVu Sans', 'tahoma': 'PT Sans', 'trebuchet ms': 'Fira Sans', 'georgia': 'Gelasio', 'franklin gothic': 'Libre Franklin', 'gill sans': 'Lato' };
-  var VARIABLE = { 'Encode Sans': 'wdth,wght@75..125,100..900', 'Open Sans': 'ital,wdth,wght@0,75..100,300..800;1,75..100,300..800', 'Roboto': 'ital,wght@0,100..900;1,100..900', 'Montserrat': 'ital,wght@0,100..900;1,100..900', 'Inter': 'ital,wght@0,100..900;1,100..900', 'Raleway': 'ital,wght@0,100..900;1,100..900', 'Libre Franklin': 'ital,wght@0,100..900;1,100..900', 'Fira Sans': 'ital,wght@0,400;0,700;1,400;1,700', 'Lato': 'ital,wght@0,400;0,700;0,900;1,400' };
+  var VARIABLE = { 'Encode Sans': 'wdth,wght@75..125,100..900', 'Open Sans': 'ital,wdth,wght@0,75..100,300..800;1,75..100,300..800', 'Roboto': 'ital,wght@0,100..900;1,100..900', 'Montserrat': 'ital,wght@0,100..900;1,100..900', 'Inter': 'ital,wght@0,100..900;1,100..900', 'Raleway': 'ital,wght@0,100..900;1,100..900', 'Libre Franklin': 'ital,wght@0,100..900;1,100..900', 'Fira Sans': 'ital,wght@0,400;0,700;1,400;1,700', 'Lato': 'ital,wght@0,100;0,300;0,400;0,700;0,900;1,400;1,700', 'Plus Jakarta Sans': 'ital,wght@0,200..800;1,200..800', 'Source Sans 3': 'ital,wght@0,200..900;1,200..900', 'Oswald': 'wght@200..700', 'Playfair Display': 'ital,wght@0,400..900;1,400..900', 'Merriweather': 'ital,opsz,wght@0,18..144,300..900;1,18..144,300..900', 'Work Sans': 'ital,wght@0,100..900;1,100..900', 'Nunito': 'ital,wght@0,200..1000;1,200..1000', 'Poppins': 'ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700' };
   var loaded = {};
 
   /** „Encode Sans SemiExpanded Black“ → {family:'Encode Sans', weight:900, stretch:'112.5%'} */
@@ -103,11 +103,12 @@
       loadFont(f.family);
       st += "font-family:'" + f.family.replace(/'/g, '') + "',Carlito,Arimo,system-ui,sans-serif;";
       if (f.stretch) st += 'font-stretch:' + f.stretch + ';';
-      var w = f.weight || 400;
+      var w = +r.w || f.weight || 400; // r.w = tloušťka zvolená v editoru (100–900) má přednost před názvem písma
       if (r.b) w = Math.max(w, 700);
       st += 'font-weight:' + w + ';';
       if (f.italic) st += 'font-style:italic;';
-    } else if (r.b) st += 'font-weight:700;';
+    } else if (+r.w) st += 'font-weight:' + Math.max(+r.w, r.b ? 700 : 0) + ';';
+    else if (r.b) st += 'font-weight:700;';
     if (r.i) st += 'font-style:italic;';
     var dec = [];
     if (r.u) dec.push('underline');
@@ -612,5 +613,5 @@
   function stepAll(c) { var st = c && c._st; if (!st) return; while (st.cur < st.list.length) { stepNodes(c, st.list[st.cur]).forEach(function (n) { stepShow(n, false); }); st.cur++; } }
   function stepInfo(c) { var st = c && c._st; return st ? { n: st.list.length, cur: st.cur } : { n: 0, cur: 0 }; }
 
-  global.SlideRender = { render: render, stepNext: stepNext, stepPrev: stepPrev, stepAll: stepAll, stepInfo: stepInfo, parseFont: parseFont, googleFonts: true, linePts: linePts, lineD: lineD, isLine: function (e) { return !!(LINE_GEOMS[e.geom] || (e.type === 'shape' && (e.h === 0 || e.w === 0))); }, BASE: BASE };
+  global.SlideRender = { render: render, parseFont: parseFont, stepNext: stepNext, stepPrev: stepPrev, stepAll: stepAll, stepInfo: stepInfo, parseFont: parseFont, googleFonts: true, linePts: linePts, lineD: lineD, isLine: function (e) { return !!(LINE_GEOMS[e.geom] || (e.type === 'shape' && (e.h === 0 || e.w === 0))); }, BASE: BASE };
 })(window);

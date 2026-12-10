@@ -66,6 +66,9 @@ $payload = ['id' => (int) $p['id'], 'title' => (string) $p['title'], 'cover' => 
         </div>
         <div class="tb-group" data-el-tools hidden>
           <select class="tb tb-font tb-txt" data-fmt-font title="Písmo – převzít z prezentace" aria-label="Písmo"></select>
+          <select class="tb tb-txt tb-weight" data-fmt-weight title="Tloušťka (řez) písma" aria-label="Tloušťka písma">
+            <option value="100">Thin 100</option><option value="200">ExtraLight 200</option><option value="300">Light 300</option><option value="400">Regular 400</option><option value="500">Medium 500</option><option value="600">SemiBold 600</option><option value="700">Bold 700</option><option value="800">ExtraBold 800</option><option value="900">Black 900</option>
+          </select>
           <button type="button" class="tb tb-txt" data-fmt="b" title="Tučně"><b>B</b></button>
           <button type="button" class="tb tb-txt" data-fmt="i" title="Kurzíva"><i>I</i></button>
           <button type="button" class="tb tb-txt" data-fmt="u" title="Podtržení"><u>U</u></button>

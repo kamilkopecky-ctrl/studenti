@@ -475,6 +475,7 @@
     }
     var r = firstRun(e);
     fillFonts(r && r.font);
+    syncWeight(e);
     $('[data-color-sw]').style.background = (r && r.color) || '#000';
     $('[data-fill-sw]').style.background = e.fill || 'transparent';
     $('[data-fill-sw]').classList.toggle('sw-none', !e.fill && !e.gradient);
@@ -700,7 +701,7 @@
       if (f === 'delete') { els().splice(selIdx, 1); selIdx = null; }
       else if (f === 'front') { els().push(els().splice(selIdx, 1)[0]); selIdx = els().length - 1; }
       else if (f === 'back') { var firstOwn = els().findIndex(function (x) { return !x.layer; }); els().splice(Math.max(0, firstOwn), 0, els().splice(selIdx, 1)[0]); selIdx = Math.max(0, firstOwn); }
-      else if (['b', 'i', 'u'].indexOf(f) >= 0) { var v = !(r0 && r0[f]); eachRun(e, function (r) { r[f] = v; }); }
+      else if (['b', 'i', 'u'].indexOf(f) >= 0) { var v = !(r0 && (r0[f] || (f === 'b' && +r0.w >= 600))); eachRun(e, function (r) { r[f] = v; if (f === 'b' && !v && +r.w >= 600) delete r.w; }); }
       else if (f === 'bigger' || f === 'smaller') eachRun(e, function (r) { r.size = Math.max(6, Math.round((r.size || 18) * (f === 'bigger' ? 1.12 : 0.89))); });
       else if (f === 'left' || f === 'center') (e.paras || []).forEach(function (p) { if (f === 'left') delete p.align; else p.align = 'center'; });
       else if (f === 'bullet') { var has = e.paras && e.paras[0] && e.paras[0].bullet; (e.paras || []).forEach(function (p) { if (has) delete p.bullet; else p.bullet = '•'; }); }
@@ -862,6 +863,20 @@
   // v editoru se odkazy neotevírají
   stage.addEventListener('click', function (ev) { if (ev.target.closest('a')) ev.preventDefault(); });
 
+  // tloušťka (řez) písma 100–900 – u textu v úpravě jen pro označenou část, jinak pro celé pole
+  $('[data-fmt-weight]').addEventListener('change', function () {
+    var e = els()[selIdx]; if (!e) return;
+    var w = +this.value;
+    if (editing !== null) endEdit();
+    eachRun(e, function (r) { r.w = w; delete r.b; }); // tloušťka nahrazuje „tučné“
+    changed(); renderStage();
+  });
+  function syncWeight(e) {
+    var s = $('[data-fmt-weight]'); if (!s) return;
+    var r = firstRun(e), pf = r && r.font && SlideRender.parseFont ? SlideRender.parseFont(r.font) : null;
+    var w = r ? (+r.w || (pf && pf.weight) || (r.b ? 700 : 400)) : 400;
+    s.value = String(Math.round(w / 100) * 100);
+  }
   $('[data-fmt-font]').addEventListener('change', function () {
     var e = els()[selIdx]; if (!e || !this.value) return;
     if (editing !== null) endEdit();

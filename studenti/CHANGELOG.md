@@ -7,6 +7,9 @@ Verze se číslují `HLAVNÍ.VEDLEJŠÍ.OPRAVA`:
 
 Aktuální verzi vidíte v administraci vlevo dole.
 
+## 1.64.2
+- Editor slajdů: nový výběr tloušťky (řezu) písma Thin 100 – Black 900 vedle výběru písma; funguje pro Encode Sans i další písma (Montserrat, Inter, Roboto, Open Sans, Work Sans, Poppins…). Načítají se všechny řezy písma.
+
 ## 1.64.1
 - Editor slajdů: v nabídce písem je Encode Sans, Encode Sans Black (tloušťka 900) a varianty Condensed Black a Expanded Black.
 
