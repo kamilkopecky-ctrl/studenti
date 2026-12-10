@@ -705,3 +705,4 @@ dialog.sp-dlg { width: auto; max-width: calc(100vw - 24px); background: var(--na
 .glow-row output { font-weight: 800; color: var(--muted); }
 .glow-row input[type=range] { width: 100%; accent-color: #E0B000; }
 .glow-row input[type=color] { width: 100%; height: 32px; border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: var(--surface); cursor: pointer; }
+.pe-multi .tb-merge { background: var(--sunSoft); font-weight: 800; }

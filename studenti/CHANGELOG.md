@@ -7,6 +7,9 @@ Verze se číslují `HLAVNÍ.VEDLEJŠÍ.OPRAVA`:
 
 Aktuální verzi vidíte v administraci vlevo dole.
 
+## 1.64.0
+- Editor slajdů: sloučení vybraných textových polí do jednoho – „⊞ sloučit do odstavce“ (řádky rozbité při převodu z PowerPointu se spojí mezerou, rozdělená slova typu „manipu-“ + „laci“ se spojí) nebo „⊞ sloučit jako odstavce“ (každé pole zůstane samostatným odstavcem). Pořadí podle čtení (shora dolů, zleva doprava), styl písma zůstává, vrátit jde přes Ctrl+Z.
+
 ## 1.63.1
 - Záře kolem písmen má vlastní panel: barva, velikost, hustota, krytí, posun vodorovně a svisle (= vržený stín) a předvolby Jemná, Neon, Obrys a Stín.
 

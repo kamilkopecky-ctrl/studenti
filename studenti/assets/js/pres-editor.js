@@ -290,6 +290,8 @@
     if (msel.length < 2) return;
     $('[data-multi-n]').textContent = 'Vybráno: ' + msel.length;
     mb.querySelectorAll('[data-dist]').forEach(function (b) { b.disabled = msel.length < 3; });
+    var allText = msel.every(function (e) { return e.type === 'text' && e.paras; });
+    mb.querySelectorAll('[data-merge]').forEach(function (b) { b.hidden = !allText; });
   }
   function nodeOf(e) { return stage.querySelector('.sr-el[data-idx="' + els().indexOf(e) + '"]'); }
   function placeNode(e) {
@@ -317,6 +319,60 @@
     arr.forEach(function (e) { e[P] = Math.round(pos * 100) / 100; pos += (e[D] || 0) + gap; });
     changed(); renderStage();
   }
+  /* ── sloučení textových polí (PPTX import často rozbije odstavec na víc polí po řádcích)
+     mode 'p' = vše do jednoho odstavce (řádky se spojí mezerou), 'pp' = každé pole jako samostatný odstavec */
+  function mergeText(mode) {
+    var c = msel.filter(function (e) { return e.type === 'text' && e.paras; });
+    if (c.length < 2) return;
+    // pořadí čtení: shora dolů, na stejném řádku zleva doprava
+    c.sort(function (a, b) { return Math.abs(a.y - b.y) > Math.min(a.h || 0, b.h || 0) * 0.5 ? a.y - b.y : a.x - b.x; });
+    var list = els(), base = c[0], out = clone(base);
+    var paras = [];
+    function lastText(rs) { for (var i = rs.length - 1; i >= 0; i--) if (rs[i].t && rs[i].t !== '\n') return rs[i]; return null; }
+    function firstText(rs) { for (var i = 0; i < rs.length; i++) if (rs[i].t && rs[i].t !== '\n') return rs[i]; return null; }
+    function joinRuns(acc, add) {
+      // spojení dvou kusů textu: mezera, nebo rozdělené slovo „infor-“ + „mace“
+      var L = lastText(acc), F = firstText(add);
+      if (L && F) {
+        var lt = L.t, ft = F.t;
+        if (/[\u00AD]$/.test(lt)) L.t = lt.replace(/\u00AD$/, '');
+        else if (/\S-$/.test(lt) && /^[a-záčďéěíňóřšťúůýž]/.test(ft)) L.t = lt.slice(0, -1);
+        else if (!/\s$/.test(lt) && !/^\s/.test(ft)) L.t = lt + ' ';
+      }
+      return acc.concat(add);
+    }
+    c.forEach(function (e) {
+      (e.paras || []).forEach(function (p) {
+        var runs = (p.runs || []).map(function (r) { return r.t === '\n' ? Object.assign({}, r, { t: ' ' }) : Object.assign({}, r); }).filter(function (r) { return r.t; });
+        if (mode === 'p') {
+          if (!runs.length) return;
+          if (!paras.length) { paras.push(Object.assign({}, p, { runs: runs })); delete paras[0].empty; }
+          else paras[0].runs = joinRuns(paras[0].runs, runs);
+        } else paras.push(Object.assign({}, p, { runs: runs.length ? runs : p.runs || [] }));
+      });
+    });
+    if (!paras.length) return;
+    // sousední běhy se stejným stylem sloučit do jednoho (čistší data, snazší úpravy)
+    paras.forEach(function (p) {
+      var rs = [];
+      p.runs.forEach(function (r) {
+        var prev = rs[rs.length - 1];
+        if (prev && JSON.stringify(Object.assign({}, prev, { t: '' })) === JSON.stringify(Object.assign({}, r, { t: '' }))) prev.t += r.t; else rs.push(r);
+      });
+      p.runs = rs;
+    });
+    out.paras = paras;
+    var x1 = Math.min.apply(null, c.map(function (e) { return e.x; })), y1 = Math.min.apply(null, c.map(function (e) { return e.y; }));
+    var x2 = Math.max.apply(null, c.map(function (e) { return e.x + (e.w || 0); })), y2 = Math.max.apply(null, c.map(function (e) { return e.y + (e.h || 0); }));
+    out.x = Math.round(x1 * 100) / 100; out.y = Math.round(y1 * 100) / 100; out.w = Math.round((x2 - x1) * 100) / 100; out.h = Math.round((y2 - y1) * 100) / 100;
+    delete out.nowrap; // jinak by se sloučený odstavec nezalomil
+    var at = Math.min.apply(null, c.map(function (e) { return list.indexOf(e); }));
+    c.forEach(function (e) { var k = list.indexOf(e); if (k >= 0) list.splice(k, 1); });
+    list.splice(Math.min(at, list.length), 0, out);
+    msel = []; selIdx = list.indexOf(out);
+    changed(); renderStage();
+    toast('Sloučeno ' + c.length + ' textových polí' + (mode === 'p' ? ' do jednoho odstavce.' : ' – každé jako samostatný odstavec.') + ' Vrátit jde přes Ctrl+Z.');
+  }
   function delSel() {
     var c = curSel(); if (!c.length) return;
     var list = els();
@@ -342,6 +398,7 @@
       var b = ev.target.closest('button'); if (!b) return;
       if (b.dataset.align) alignSel(b.dataset.align);
       else if (b.dataset.dist) distSel(b.dataset.dist);
+      else if (b.dataset.merge) mergeText(b.dataset.merge);
       else if (b.hasAttribute('data-mdup')) dupSel();
       else if (b.hasAttribute('data-mdel')) delSel();
       else if (b.dataset.morder) orderSel(b.dataset.morder === 'front');

@@ -61,6 +61,7 @@ $payload = ['id' => (int) $p['id'], 'title' => (string) $p['title'], 'cover' => 
           </span>
           <span class="pe-multi-g"><button type="button" class="tb" data-dist="h" title="Rozmístit rovnoměrně vodorovně (aspoň 3 prvky)">↔ rozmístit</button><button type="button" class="tb" data-dist="v" title="Rozmístit rovnoměrně svisle (aspoň 3 prvky)">↕ rozmístit</button></span>
           <span class="pe-multi-g"><button type="button" class="tb" data-morder="front" title="Do popředí">⬆ popředí</button><button type="button" class="tb" data-morder="back" title="Do pozadí">⬇ pozadí</button></span>
+          <span class="pe-multi-g"><button type="button" class="tb tb-merge" data-merge="p" title="Spojit vybraná textová pole do jednoho odstavce (řádky rozbité při převodu z PowerPointu)">⊞ sloučit do odstavce</button><button type="button" class="tb tb-merge" data-merge="pp" title="Spojit vybraná textová pole do jednoho pole – každé zůstane samostatným odstavcem">⊞ sloučit jako odstavce</button></span>
           <span class="pe-multi-g"><button type="button" class="tb" data-mdup title="Duplikovat (Ctrl+D)">⧉ duplikovat</button><button type="button" class="tb" data-mdel title="Smazat (Delete)" style="color:var(--danger)">🗑 smazat</button><button type="button" class="tb" data-mnone title="Zrušit výběr (Esc)">✕</button></span>
         </div>
         <div class="tb-group" data-el-tools hidden>
