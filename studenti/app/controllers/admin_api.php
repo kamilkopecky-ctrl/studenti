@@ -379,6 +379,29 @@ function api_pres(?int $id, string $act, array $in, array $p): void
                                 if (!is_array($e) || ($e['type'] ?? '') !== $ce['type'] || !$near($e, $ce)) continue;
                                 $chg = false;
                                 if (!empty($ce['path']) && empty($e['path'])) { $e['path'] = $ce['path']; $e['geom'] = 'cust'; $chg = true; }
+                                // řezy písma (např. „Encode Sans Black“): z PPTX doplnit, kde běh písmo nemá, nebo má jen rodinu bez řezu
+                                // (ručně zvolené jiné písmo ani tloušťku z editoru nepřepisujeme)
+                                $fixFont = function (array &$run, string $orig) use (&$chg): void {
+                                    if ($orig === '' || isset($run['w'])) return;
+                                    $cur = (string) ($run['font'] ?? '');
+                                    if ($cur === $orig) return;
+                                    if ($cur === '' || stripos($orig, $cur . ' ') === 0) { $run['font'] = $orig; $chg = true; }
+                                };
+                                $origFonts = [];
+                                foreach ((array) ($ce['paras'] ?? []) as $cp) foreach ((array) ($cp['runs'] ?? []) as $crun) if (!empty($crun['font'])) $origFonts[(string) $crun['font']] = 1;
+                                if (!empty($ce['paras']) && !empty($e['paras'])) {
+                                    $sameShape = count($ce['paras']) === count($e['paras']);
+                                    foreach ($e['paras'] as $pi => &$ep) {
+                                        $cr = $sameShape ? (array) ($ce['paras'][$pi]['runs'] ?? []) : [];
+                                        foreach ($ep['runs'] as $ri => &$er0) {
+                                            if (!is_array($er0) || ($er0['t'] ?? '') === "\n") continue;
+                                            if ($cr && count($cr) === count($ep['runs']) && !empty($cr[$ri]['font'])) $fixFont($er0, (string) $cr[$ri]['font']);
+                                            elseif (count($origFonts) === 1) $fixFont($er0, (string) array_key_first($origFonts)); // jedno písmo v celém poli
+                                        }
+                                        unset($er0);
+                                    }
+                                    unset($ep);
+                                }
                                 if (!empty($ce['paras']) && !empty($e['paras']) && count($ce['paras']) === count($e['paras'])) {
                                     foreach ($ce['paras'] as $pi => $cp) {
                                         foreach (['linePt', 'spAfter'] as $k) if (!empty($cp[$k]) && empty($e['paras'][$pi][$k])) { $e['paras'][$pi][$k] = $cp[$k]; if ($k === 'linePt') unset($e['paras'][$pi]['lineH']); $chg = true; }

@@ -7,6 +7,9 @@ Verze se číslují `HLAVNÍ.VEDLEJŠÍ.OPRAVA`:
 
 Aktuální verzi vidíte v administraci vlevo dole.
 
+## 1.64.3
+- „Opravit z PPTX“ obnoví i řezy písma z původního souboru (např. „Encode Sans Black“) u textů, kde písmo chybí nebo zůstala jen rodina bez řezu. Ručně zvolené jiné písmo ani tloušťku nastavenou v editoru nepřepíše.
+
 ## 1.64.2
 - Editor slajdů: nový výběr tloušťky (řezu) písma Thin 100 – Black 900 vedle výběru písma; funguje pro Encode Sans i další písma (Montserrat, Inter, Roboto, Open Sans, Work Sans, Poppins…). Načítají se všechny řezy písma.
 
