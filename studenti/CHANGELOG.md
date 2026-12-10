@@ -7,6 +7,9 @@ Verze se číslují `HLAVNÍ.VEDLEJŠÍ.OPRAVA`:
 
 Aktuální verzi vidíte v administraci vlevo dole.
 
+## 1.64.1
+- Editor slajdů: v nabídce písem je Encode Sans, Encode Sans Black (tloušťka 900) a varianty Condensed Black a Expanded Black.
+
 ## 1.64.0
 - Editor slajdů: sloučení vybraných textových polí do jednoho – „⊞ sloučit do odstavce“ (řádky rozbité při převodu z PowerPointu se spojí mezerou, rozdělená slova typu „manipu-“ + „laci“ se spojí) nebo „⊞ sloučit jako odstavce“ (každé pole zůstane samostatným odstavcem). Pořadí podle čtení (shora dolů, zleva doprava), styl písma zůstává, vrátit jde přes Ctrl+Z.
 

@@ -407,7 +407,7 @@
   })();
 
   // písma použitá v prezentaci (pro převzetí na jiný slajd)
-  var EXTRA_FONTS = ['Plus Jakarta Sans', 'Montserrat', 'Open Sans', 'Roboto', 'Lato', 'Source Sans 3', 'Merriweather', 'Playfair Display', 'Bebas Neue', 'Oswald'];
+  var EXTRA_FONTS = ['Plus Jakarta Sans', 'Encode Sans', 'Encode Sans Black', 'Encode Sans Condensed Black', 'Encode Sans Expanded Black', 'Montserrat', 'Open Sans', 'Roboto', 'Lato', 'Source Sans 3', 'Merriweather', 'Playfair Display', 'Bebas Neue', 'Oswald'];
   function fontsInPres() {
     var cnt = {};
     slides.forEach(function (s) { ((s.data && s.data.elements) || []).forEach(function (e) { (e.paras || []).forEach(function (p) { (p.runs || []).forEach(function (r) { if (r.font) cnt[r.font] = (cnt[r.font] || 0) + (r.t || '').length; }); }); }); });
