@@ -99,6 +99,8 @@ $payload = ['id' => (int) $p['id'], 'title' => (string) $p['title'], 'cover' => 
           <label class="tb tb-txt" title="Barva obrysu"><span class="sw sw-oline" data-oline-sw></span><input type="color" data-oline-color hidden></label>
           <select class="tb tb-txt tb-oline" data-oline-w title="Obrys" aria-label="Tloušťka obrysu"><option value="0">bez obrysu</option><option value="0.75">obrys 0,75 pt</option><option value="1.5">obrys 1,5 pt</option><option value="3">obrys 3 pt</option><option value="4.5">obrys 4,5 pt</option><option value="6">obrys 6 pt</option></select>
           <button type="button" class="tb tb-txt" data-fmt="smaller" title="Menší písmo">A−</button>
+          <span class="tb-size tb-txt" title="Přesná velikost písma v bodech (pt) – napište číslo a stiskněte Enter, nebo vyberte ze seznamu"><input type="number" min="4" max="400" step="0.5" inputmode="decimal" data-fmt-size list="pe-font-sizes" aria-label="Velikost písma v bodech"><span>pt</span></span>
+          <datalist id="pe-font-sizes"><option value="8"><option value="10"><option value="11"><option value="12"><option value="14"><option value="16"><option value="18"><option value="20"><option value="24"><option value="28"><option value="32"><option value="36"><option value="40"><option value="44"><option value="48"><option value="54"><option value="60"><option value="72"><option value="88"><option value="96"><option value="120"></datalist>
           <button type="button" class="tb tb-txt" data-fmt="bigger" title="Větší písmo">A+</button>
           <button type="button" class="tb tb-txt" data-fmt="left" title="Zarovnat vlevo">⟸</button>
           <button type="button" class="tb tb-txt" data-fmt="center" title="Na střed">≡</button>

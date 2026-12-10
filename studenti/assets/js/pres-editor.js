@@ -475,7 +475,7 @@
     }
     var r = firstRun(e);
     fillFonts(r && r.font);
-    syncWeight(e);
+    syncWeight(e); syncSize(e);
     $('[data-color-sw]').style.background = (r && r.color) || '#000';
     $('[data-fill-sw]').style.background = e.fill || 'transparent';
     $('[data-fill-sw]').classList.toggle('sw-none', !e.fill && !e.gradient);
@@ -871,6 +871,28 @@
     eachRun(e, function (r) { r.w = w; delete r.b; }); // tloušťka nahrazuje „tučné“
     changed(); renderStage();
   });
+  // přesná velikost písma v pt (celé pole; při různých velikostech v poli se pole ukáže prázdné)
+  var sizeIn = $('[data-fmt-size]');
+  function applySize() {
+    var e = els()[selIdx]; if (!e || !e.paras) return;
+    var v = parseFloat(String(sizeIn.value).replace(',', '.'));
+    if (!(v >= 4 && v <= 400)) { syncSize(e); return; }
+    v = Math.round(v * 2) / 2;
+    if (editing !== null) endEdit();
+    eachRun(e, function (r) { r.size = v; });
+    (e.paras || []).forEach(function (p) { if (p.empty) p.empty = v; });
+    changed(); renderStage();
+  }
+  sizeIn.addEventListener('change', applySize);
+  sizeIn.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); applySize(); sizeIn.blur(); } if (ev.key === 'Escape') { syncSize(els()[selIdx]); sizeIn.blur(); } });
+  function syncSize(e) {
+    if (!sizeIn || document.activeElement === sizeIn) return;
+    var sizes = {};
+    (e && e.paras || []).forEach(function (p) { (p.runs || []).forEach(function (r) { if (r.t && r.t !== '\n') sizes[r.size || 18] = 1; }); });
+    var k = Object.keys(sizes);
+    sizeIn.value = k.length === 1 ? String(+k[0]).replace(/\.0+$/, '') : '';
+    sizeIn.placeholder = k.length > 1 ? 'různé' : '';
+  }
   function syncWeight(e) {
     var s = $('[data-fmt-weight]'); if (!s) return;
     var r = firstRun(e), pf = r && r.font && SlideRender.parseFont ? SlideRender.parseFont(r.font) : null;

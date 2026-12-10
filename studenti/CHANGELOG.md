@@ -7,6 +7,9 @@ Verze se číslují `HLAVNÍ.VEDLEJŠÍ.OPRAVA`:
 
 Aktuální verzi vidíte v administraci vlevo dole.
 
+## 1.64.4
+- Editor slajdů: pole pro přesnou velikost písma v bodech (pt) mezi tlačítky A− a A+ – napsat číslo a Enter, nebo vybrat ze seznamu obvyklých velikostí; ukazuje aktuální velikost označeného textu („různé“, když se v poli liší).
+
 ## 1.64.3
 - „Opravit z PPTX“ obnoví i řezy písma z původního souboru (např. „Encode Sans Black“) u textů, kde písmo chybí nebo zůstala jen rodina bez řezu. Ručně zvolené jiné písmo ani tloušťku nastavenou v editoru nepřepíše.
 
